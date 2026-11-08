@@ -1,5 +1,7 @@
 ## includes() method
 
+<!-- give me three tricky javascript problem  statement using includes() method. it has to be easy medium, hard. Hard,medium does not mean i want leetcode type problem . actually i am preparing for my fresher interview. dont give me answer yet . i need problem statement first -->
+
 ```
 // includes() is both an array method and a string method.
 ```
@@ -178,4 +180,101 @@ console.log(elements.join(" - ")); // "Fire - Air - Water"
 ```js
 console.log([].join("-")); // "" (Empty string)
 console.log(["apple"].join("-")); // "apple"
+```
+
+```js
+// Weak Password Checker
+
+function isWeakPassword(password) {
+  if (password.length < 8) {
+    return true; // showing a value and return a value is different thing. Dont console.log if you need boolean value. return text will cause undefined and undefined means falsy value.
+  }
+  if (password.toLowerCase().includes("password") || password.includes("123")) {
+    return true;
+  }
+  return false;
+}
+
+isWeakPassword("Tr!c");
+
+// test
+
+// isWeakPassword("MyPassWord99")   // true
+// isWeakPassword("hello123world")  // true
+// isWeakPassword("Tr!cky#Pass")    // false
+// isWeakPassword("abc")            // true
+
+// constraint
+
+// Write a function isWeakPassword(password) that returns "true" if the password is "weak", and "false" otherwise. A password is weak if:
+
+// 1. it contains the word "password" in any casing, or
+// 2. it contains the sequence "123", or
+// 3. it is shorter than 8 characters.
+```
+
+```js
+// Unique Values Without Set
+
+// Write a function "getUnique(arr)" that returns a new array with duplicates removed, keeping the order of first appearance. You must use "includes()" for the duplicate check, and you can't use Set, indexOf, or filter.
+
+// Values that look similar but are different types must stay separate, while "NaN" values should collapse into a single "NaN".
+const getUnique = (arr) => {
+  let value = [];
+  for (const key of arr) {
+    if (arr.includes(key)) {
+      value.push(key);
+    }
+  }
+
+  return value;
+};
+
+// test
+
+getUnique([1, "1", 2, 2, NaN, NaN, null, undefined, null]);
+// [1, "1", 2, NaN, null, undefined]
+
+getUnique([0, -0, "0", false]);
+// [0, "0", false]
+```
+
+```js
+// Tag Search That Doesn't Lie
+
+// You're building a blog's search feature. Each post has a "tags" field, but the data is messy: "tags" may be an array, a "comma-separated string", or "missing/null".
+
+// Write "filterPostsByTag(posts, tag)" that returns all posts that have exactly that tag. Rules:
+
+// constraint
+
+// Matching is case-insensitive and ignores extra spaces around tags.
+// "java" must not match a post tagged "javascript".
+// Posts with missing or null tags must not crash the function.
+// Use includes() in your solution.
+
+const normalizeTags = (tags) => {
+  if (!tags) return [];
+  const list = Array.isArray(tags) ? tags : tags.split(",");
+  return list.map((t) => t.trim().toLowerCase());
+};
+
+const filterPostsByTag = (posts, tag) => {
+  const target = tag.trim().toLowerCase();
+  return posts.filter((post) => normalizeTags(post.tags).includes(target));
+};
+
+// test
+
+const posts = [
+  { id: 1, tags: ["JavaScript", "React"] },
+  { id: 2, tags: "java, spring , backend" },
+  { id: 3, tags: "javascript,node" },
+  { id: 4, tags: null },
+  { id: 5 },
+  { id: 6, tags: [" Java "] },
+];
+
+const test = filterPostsByTag(posts, "java");
+console.log(test);
 ```

@@ -7,7 +7,103 @@
 - **[Where does never enter the picture?](#now-where-does-never-enter-the-picture)**
 - **[Interview question](#common-interview-tricky-questions)**
 
+**Installation** :
 
+```
+1. Check node js and npm and check the version using (node -v and npm -v)
+
+2. Install typescript :
+ - "npm install -g typescript" (if globally). After installing typescript you can use "tsc -v" command from any directory.
+
+ - "npm install -D typescript" (locally. Recommended for project).
+
+3. Compile typescript :
+ - Run "npx tsc index.ts" (You should have a "index.ts" file first. Create it first)
+
+ - This command will transform the "ts" file into "js" file like "index.js".
+ - Then run the "js" file using node js like "node index.js"
+
+4. Run TypeScript directly (without manually compiling) :
+ - "npm install -D tsx"
+ -  Run "npx tsx index.ts" (This executes your TypeScript file directly without creating a separate JavaScript file.)
+
+*** Above installation process is the different way to install typescript and use it But the recommneded installation for local project that you need the most is :
+ - "npm install -D typescript" (typescript must installed locally)
+ - "npm install -D tsx"
+ - "npx tsc --init"
+ -  You will find a "tsconfig.json" file and some option in this file has to be active
+ - set "rootdir" to "src" and "outdir" to "dist".
+ - set up your "package.json" script.
+ - execute the script.
+```
+
+**Basic script in package.json file** :
+
+```json
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+```
+
+**Typescript jargon** :
+
+```
+1. tsconfig.json(configuration) - Defines how TypeScript should compile and check your project.
+
+  - why do we need "tsconfing.json file?
+  Imagine you have a project folder structure like this :
+
+    my-project/
+├── src/
+│   ├── index.ts
+│   ├── user.ts
+│   └── product.ts
+├── package.json
+└── tsconfig.json
+
+- When you run TypeScript, the TypeScript compiler (tsc) needs to know several things:
+- Which files should it compile?
+- Which JavaScript version should it generate?
+- Should it allow certain type errors?
+- Where should the compiled JavaScript files go?
+- Should it check unused variables?
+- Should it use strict type checking?
+
+You could provide these settings through command-line arguments every time you compile. But that would become inconvenient. "tsconfig.json" solves this problem by storing your "TypeScript compiler configuration" in one place.
+
+2. tsc (compilation) - Checks TypeScript and generates JavaScript.
+
+3. Node.js(Execution) - Executes the generated JavaScript.
+
+4. tsx - tsx is a "TypeScript execution tool" for "Node.js". It allows you to execute ".ts" and ".tsx" files directly without manually compiling them into ".js" files first.
+
+ - Normal typescript workflow - index.ts(Your TypeScript source code) -> tsc(TypeScript compiler) -> index.js(Generated JavaScript) -> Node.js(Executes JavaScript)
+
+ - Typescript flow with "tsx" : index.ts -> tsx(transform and execute typescript) -> program output
+
+ - To use "tsx", run command like this : "npx tsx index.ts". You do not need run "tsc" command to get the output.
+
+5. tsx watch - What happens?
+- You start your application.
+- You modify your TypeScript code.
+- tsx detects the changes.
+- It automatically restarts your application.
+You don't need to stop and restart the application manually. "tsx" does not perform full TypeScript type checking.
+
+6. npx tsc init - initialize a "tsconfig.json" file.
+
+7. npx tsc - compile the entire project. In this situation you dont have to specify the file name like "index.ts". Because TypeScript reads your "tsconfig.json" and knows which files to compile.
+
+8. npx tsc --noEmit - Check types without generating JavaScript.
+
+9. "npx" vs "npm run" 
+ - npx is useful when executing locally installed packages directly from your terminal.
+
+- "npm run" automatically makes locally installed package executables available, so you can use their names directly inside scripts.
+```
 
 **Basic Types (FOUNDATION)** :
 
@@ -676,7 +772,7 @@ function infiniteLoop(): never {
 
 // ======================= void vs never(end) ======================
 
-// void is used when a function completes without returning a value, while never is used when a function never completes execution, such as in errors or infinite loops. 
+// void is used when a function completes without returning a value, while never is used when a function never completes execution, such as in errors or infinite loops.
 
 // In arrow functions, void indicates that any returned value will be ignored.
 
@@ -712,10 +808,9 @@ const handleClick = (): void => {
 
 **`never`** → “This should NEVER happen” (strict)
 
-
 ### any(Danger Zone)
- 
- Turns OFF TypeScript safety. TypeScript says: **`“do whatever you want”`**
+
+Turns OFF TypeScript safety. TypeScript says: **`“do whatever you want”`**
 
 ```javascript
 let value: any = "Rudra";
@@ -723,18 +818,19 @@ value = 10;
 value.toUpperCase(); // Runtime crash (number has no toUpperCase)
 ```
 
- Real Bug (VERY COMMON)
- ```javascript
+Real Bug (VERY COMMON)
+
+```javascript
 function processData(data: any) {
-  return data.toUpperCase();
+ return data.toUpperCase();
 }
 
 processData(123); // runtime error
- ```
+```
 
 TypeScript didn't stop you. App crashes in production.
 
- ### unknown( Safe Version of any )
+### unknown( Safe Version of any )
 
 You MUST check type before using
 
@@ -743,7 +839,7 @@ You MUST check type before using
 let value: unknown = "Rudra";
 
 // Not allowed directly
-value.toUpperCase(); 
+value.toUpperCase();
 
 //  Safe way
 if (typeof value === "string") {
@@ -760,6 +856,7 @@ function handleApiResponse(data: unknown) {
   }
 }
 ```
+
 API data is unpredictable → unknown is perfect.
 
 ### never( Impossible State )
@@ -784,14 +881,17 @@ function checkRole(role: Role) {
   if (role === "user") return false;
 }
 ```
- Later someone adds:
+
+Later someone adds:
 
 ```javascript
 type Role = "admin" | "user" | "guest";
 ```
- Now "guest"is NOT handled → bug!
+
+Now "guest"is NOT handled → bug!
 
 With never( Safe )
+
 ```javascript
 function checkRole(role: Role) {
   if (role === "admin") return true;
@@ -801,14 +901,15 @@ function checkRole(role: Role) {
   const x: never = role; // TypeScript error if new type added
 }
 ```
- Forces you to handle all cases.
 
- ## Some bug
+Forces you to handle all cases.
 
- ### Bug 1: Using anyin Forms / API
+## Some bug
 
- ```javascript
- const user: any = await fetchUser();
+### Bug 1: Using anyin Forms / API
+
+```javascript
+const user: any = await fetchUser();
 console.log(user.name.toUpperCase());
 ```
 
@@ -818,14 +919,16 @@ if API changes:
 { "name": null }
 ```
 
- Crash: **`null.toUpperCase()`**
+Crash: **`null.toUpperCase()`**
 
 ### Bug 2: Ignoring unknown
+
 ```javascript
 function parse(data: unknown) {
   return data.length; // unsafe
 }
 ```
+
 If data = 100 → crash
 
 ### Bug 3: Missing Cases (no never)
@@ -840,9 +943,10 @@ function render(status: Status) {
   if (status === "success") return "Done";
 }
 ```
- Forgot "error" and UI breaks silently
 
- ### Bug 4: Wrong Assumption with "any"
+Forgot "error" and UI breaks silently
+
+### Bug 4: Wrong Assumption with "any"
 
 ```javascript
 function calculate(price: any) {
@@ -880,7 +984,7 @@ At runtime, **`req.body`** it could be:
 {
   "name": 123
 }
-// and also what if 
+// and also what if
 {
   "name": 123
 }
@@ -911,7 +1015,7 @@ function processUser(data: unknown) {
 A type guard is code that checks something at runtime and allows TypeScript to narrow the type.
 
 ```javascript
-typeof value === "string"
+typeof value === "string";
 ```
 
 Example:
@@ -935,8 +1039,8 @@ localStorage.setItem(
   "user",
   JSON.stringify({
     name: "Rudra",
-    role: "admin"
-  })
+    role: "admin",
+  }),
 );
 ```
 
@@ -948,7 +1052,7 @@ const data = JSON.parse(localStorage.getItem("user")!);
 
 The dangerous part is that you're assuming the stored data is correct.
 
-Instead do this : 
+Instead do this :
 
 ```javascript
 const raw = localStorage.getItem("user");
@@ -961,6 +1065,7 @@ if (raw) {
   }
 }
 ```
+
 Now your application doesn't blindly trust external data.
 
 ```javascript
@@ -1006,6 +1111,7 @@ try {
   }
 }
 ```
+
 Why unknown? Because you don't actually know what was thrown.
 
 JavaScript may throw one of them :
@@ -1017,17 +1123,21 @@ throw { message: "Failed" };
 ```
 
 So:
+
 ```javascript
 catch (error: unknown)
 ```
+
 is essentially saying. "I don't know what was thrown. Let me check."
 
 ## Now where does never enter the picture
 
 Imagine your backend has:
+
 ```javascript
 type Role = "admin" | "user";
 ```
+
 You want to handle every possible role:
 
 ```javascript
@@ -1091,6 +1201,7 @@ return assertNever(role);
 ```
 
 ## Common interview tricky questions
+
 ```javascript
 // Question 1
 
@@ -1173,6 +1284,7 @@ External/untrusted data
         ↓
    safely use it
 ```
+
 ```javascript
 // And for your application's internal logic:
 
@@ -1188,6 +1300,7 @@ Union / possible states
 ```
 
 While:
+
 ```javascript
 any
  ↓
@@ -1198,8 +1311,4 @@ use only when you genuinely have a reason
 
 If you remember only one sentence:
 
-**`"unknown"`**  protects you from data you don't understand yet; **`"never"`** protects you from logic that should be impossible; **`"any"`** removes that protection.
-
-
-
-
+**`"unknown"`** protects you from data you don't understand yet; **`"never"`** protects you from logic that should be impossible; **`"any"`** removes that protection.
