@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array Traversing and accessing elements</title>
+    <script>
+      const data = [2, 3, 4, 5, 76, 8, 6, 3, 54];
+
+      for (let i = 0; i < data.length; i++) {
+        document.write(`Array ${i} is ${data[i]} <br>`);
+      }
+
+      function searchElement() {
+        const el = document.getElementById("element").value;
+        if (el >= 0 && el < data.length && typeof parseInt(el) === "number") {
+          alert(`searching for ` + data[el]);
+        }  else {
+          alert("Element not found");
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <input type="text" id="element" />
+    <button onclick="searchElement()">Search</button>
+  </body>
+</html>
