@@ -94,3 +94,127 @@ Tier means `logical layer`. Logical layer means `user interface, business logic,
 - `Small teams` : where resources are limited and simplitcity is essential.
 
 - `Proof of concept (POC)` : where the focus is on validating a concept before investing in a more complex architecture. Its also called `MVP` or `Prototype`
+
+### 2 Tier architechture :
+
+A 2-tier architecture is a software architecture pattern that divides the application into two distinct layers.
+
+- `Presentation tier (client)` : This layer handles the user interface and interacts with the user directly
+
+- `Data tier (server)` : This layer handles the business logic, data, storage and processing
+
+#### Advantage of 2-tier architecture :
+
+- `Improved scalibility` : The tiers can be scaled independently, which makes it easier to adapt to changing demands
+
+- `Enhanced maintainability` : Changes to the presantation layer do not affect the data tier and vice versa, making it easier to maintain and update the application.
+
+- `Increased security` : Sensitive data can be stored securely on the server, while the presenation layer only deals with the displaying information
+
+- `Flexibility in technology choice` : Different technologies can be used for each tier, which allows for better specialization and optimization.
+
+- `Simplified deployment` : Each tier can be deployed independently, making it easier to manage and update the application.
+
+- `Performance benefit` : 2-tier architechture can be more efficient than single tier architecture for complex application, as it avoids unnessary data transfer and processing on the client.
+
+#### Disadvantage of 2-tier architechture :
+
+- `Increased complexity` : Compared to single-tier architecture, 2-tier architechtures are more complex to design and implement`
+
+- `Additional network traffic` : Communication between ties can generate additional network traffic, which may impace performance for geographically distributed user.
+
+- `Single point of failure` : If the server fails, the entire application becomes unavailable.
+
+#### Suitable for :
+
+- Medium-sized applications with increasing complexity
+
+- Applications requiring scalibilty and maintainabilty.
+
+- Applicaitons where security and data protection are important.
+
+- Applications needing different technologies for presantation and data processing.
+
+### N-tier (3) architechure :
+
+N-tier architecture, also known as multi-tie architecture, is a software architecture pattern that
+separates the application into multiple layers, each with distinct responsibilities.
+
+1. Presentation Tier
+2. Business Logic Tier
+3. Data Access Layer
+4. Integration Tier (Optional)
+
+#### Advantage of N-tier architechture :
+
+- `Improved Scalability`: Each tier can be scaled independently, which allows the application to adapt to changing demands more efficiently.
+
+- `Enhanced Maintainability`: Changes to one tier do not affect other tiers, making the application easier to maintain and update.
+
+- `Increased Security`: Sensitive data can be securely stored in separate tiers, limiting access an potential vulnerabilities.
+
+- `Flexibility in Technology Choices` : Different technologies can be used for each tier, enabling specialized tools and optimized performance.
+
+- `Simplified Deployment` : Each tier can be deployed independently, making deployment an management more manageable.
+
+#### Disadvantage of N-tier architechture :
+
+- `Increased Complexity` : Compared to simpler architectures, N-tier architectures require more planning and design effort.
+
+- `Additional Network Traffic` : Communication between tiers can generate additional network traffic, potentially impacting performance.
+
+- `Increased Debugging Difficulty` : Debugging issues across multiple tiers can be more complex than in simpler architectures.
+
+#### Suitable For :
+
+- Large-scale web applications with complex business logic and multiple data sources.
+
+- Enterprise applications that require integration with different external systems and services.
+
+- Mission-critical applications where security and reliability are paramount
+
+### Modular monolith architechture :
+
+A modular monolithic architecture is a software development approach that combines the benefits of modular design with the simplicity of a monolithic architecture. It aims to address some of the limitations of traditional monolithic architectures while still retaining their advantages.
+
+#### Key characteristics :
+
+- Single codebase
+- Independent modules
+- Loose Coupling
+- Shared resource
+- Central deployment
+
+#### Advantage of modular monolith architechture :
+
+- `Improved maintainability` : Modular structure
+  makes code easier to understand, navigate, and
+  modify.
+
+- `Increased agility` : Independent modules allow for
+  faster development and deployment of individual
+  features.
+
+- `Enhanced testability` : Smaller and independent
+  modules are easier to test and isolate issues.
+
+- `Reduced complexity` : Compared to microservices, it
+  retains the simplicity of a single codebase and
+  deployment process.
+
+- `Cost-effective` : Single codebase and deployment
+  can lead to lower development and maintenance
+  costs
+
+#### Disadvantage of modular monolith :
+
+- `Potential coupling issues` : Maintaining loose
+  coupling between modules can be challenging
+  as the application grows and complexity
+  increases.
+
+- `Limited scalability` : Scaling individual features
+  is difficult due to the centralized deployment.
+
+- `Single point of failure` : If the application
+  crashes, the entire system is down.

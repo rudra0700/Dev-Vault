@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array element inserting</title>
+    <script>
+      function insertElement() {
+        let data = [60, 30, 3, 9, 10, 50];
+        let element = document.getElementById("element").value;
+        let position = parseInt(document.getElementById("position").value);
+
+        for (let i = data.length - 1; i >= 0; i--) {
+          if (i >= position) {
+            data[i + 1] = data[i];
+            if (i == position) {
+              data[position] = parseInt(element);
+            }
+          }
+        }
+
+        console.warn(data)
+      }
+    </script>
+  </head>
+  <body>
+    <input type="text" id="element" placeholder="Enter element to insert" />
+    <input type="number" id="position" placeholder="Enter position to insert" />
+
+    <button onclick="insertElement()">Insert Element</button>
+    <p id="arrayDisplay"></p>
+  </body>
+</html>
