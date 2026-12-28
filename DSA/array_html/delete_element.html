@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Element</title>
+    <script>
+       let data = [10, 20, 30, 40, 50];
+       
+       function deleteEl(){
+           let position = parseInt(document.getElementById("position").value);
+          for(let i = position; i < data.length - 1; i++){
+            data[i] = data[i + 1]
+          }
+
+          data.length = data.length - 1
+          console.warn(data)
+       }
+    </script>
+</head>
+<body>
+    <input type="text" id="position" placeholder="Enter array elements separated by commas">
+    <button onclick="deleteEl()">Enter Remove Position</button>
+</html>

@@ -218,3 +218,110 @@ A modular monolithic architecture is a software development approach that combin
 
 - `Single point of failure` : If the application
   crashes, the entire system is down.
+
+### Microservice architecture :
+
+Microservice architecture is a software development approach that structures an application as a collection of small, independent, and loosely coupled services.
+Each service is self-contained and focuses on a single business capability. Services communicate with each other through well-defined APIs (Application Programming Interfaces).
+
+#### Key characteristics :
+
+- independent service
+- Loose coupling
+- Lightweight technologies
+- Decentralized database
+- Continous delivery (Agile system)
+
+#### Advantage of Microserve architecture :
+
+- `Improved Scalability` : Individual services can be
+  scaled independently to meet specific demands.
+
+- `Enhanced Agility` : Independent development and
+  deployment of services enable faster development
+  cycles and quicker innovation.
+
+- `Increased Fault Tolerance` : Failure of one service
+  doesn't affect the entire application, improving
+  overall resilience. No single point of failure.
+
+- `Simplified Maintenance` : Smaller codebases are
+  easier to understand, maintain, and update.
+
+- `Flexibility in Technology Choices` : Different
+  technologies can be used for different services,
+  allowing for better specialization and optimization.
+
+#### Disadvatage of microservice architecture :
+
+- `Increased Complexity` : Managing multiple
+  services and their interactions can be more
+  complex than a monolithic architecture.
+
+- `Distributed Debugging` : Debugging issues
+  across multiple services can be more difficult
+  and time-consuming.
+
+- `Infrastructure Overhead` : Maintaining and
+  managing distributed infrastructure for service
+  deployments can be challenging.
+
+- `Network Latency` : Communication between
+  services through APIs can introduce network
+  latency, potentially impacting performance.
+
+- `Data Consistency`: Ensuring data consistency
+  across multiple services can be a complex task.
+
+#### Suitable For
+
+- Large and complex applications that require
+  scalability and agility.
+
+- Applications with evolving requirements and
+  frequent updates.
+
+- Teams working on large projects with
+  distributed teams.
+
+### Event Driven architecture :
+
+Event Driven Architecture (EDA) is a software design pattern that focuses on events – significant occurrences or changes within a system – to drive application logic and communication. Instead of traditional request-response interactions, events trigger actions and updates across different
+services.
+
+#### Advantage of Event-Driven architecture:
+
+- `Scalability` : Decoupling services allows for individual scaling based on specific needs.
+
+- `Resilience` : Failure of one service doesn't directly impact others, improving overall resilience.
+
+- `Loose Coupling`: Services are loosely coupled, simplifying development and maintenance.
+
+- `Real-time processing` : Events enable real-time reactions and updates across the system.
+
+- `Asynchronous communication` : Non-blocking communication avoids performance bottlenecks.
+
+Disadvantage of event-driven architecture :
+
+- `Increased complexity` : Designing and managing event flows can be complex.
+
+- `Debugging difficulties` : Debugging issues across multiple services can be challenging.
+
+- `Monitoring and tracing` : Monitoring event flow and tracing issues can require additional effort.
+
+- ` Data consistency` : Ensuring consistency across different services that react to events can be complex.
+
+#### Key elements
+
+- Events
+- Event producers
+- Event consumer
+- Event broker
+
+#### Suitable For :
+
+- Real-time applications requiring continuous updates and reactions.
+
+- Highly distributed systems with multiple independent services.
+
+- Applications with high scalability and resilience requirements

@@ -138,3 +138,24 @@ console.log(data); // [10, 20, 100, 30, 40, 50]
 ```
 
 if you want to see the input value illustration visit `/DSA/array_html/array_element_inserting.html`
+
+### Deleting element from an array 
+
+```javascript
+// Remove element from an array
+
+const data = [10, 20, 30, 12, 19, 92];
+let position = 2;
+
+for(let i = position; i < data.length - 1; i++){
+  data[i] = data[i+1]
+}
+
+data.length = data.length -1 
+
+// Explaination : 
+
+loop start from position and will continue till less that array length. If loop will continue till end the last value will be undifined because there will be no value at index 6
+```
+
+if you want to see the array element deletion through input value , visit `/DSA/array_html/delete_element.html`
