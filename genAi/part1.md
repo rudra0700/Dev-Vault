@@ -120,3 +120,67 @@ const response = await client.chat.completions.create({
 #### What is token?
 
 Token is `unit of data` that a model processes to give the answer. AI model calculates bills according to token. Request and response data calculated in token
+
+#### Temperature
+
+Temperature is how you want the shape of output. Its range between 0 and 2. If you set 0, you will get random and short answer and if you set maximum value 2, you will get long and may be unnecessary answer. you can set also like 0.4, 0.7, and 1.
+
+```javascript
+// groq config
+import groq from "groq-sdk";
+
+const client = new OpenAi({ apiKey: Process.env.api_key });
+
+const response = await client.chat.completions.create({
+  model: "openai/gpt-oss-120b",
+  messages: [
+    {
+      role: "user",
+      content: "What is the color of an apple?",
+    },
+  ],
+  temperature: 0,
+});
+```
+
+#### max_completion_tokens :
+
+It means you output will cover including that maximum tokens.
+
+```javascript
+// groq config
+import groq from "groq-sdk";
+
+const client = new OpenAi({ apiKey: Process.env.api_key });
+
+const response = await client.chat.completions.create({
+  model: "openai/gpt-oss-120b",
+  messages: [
+    {
+      role: "user",
+      content: "What is the color of an apple?",
+    },
+  ],
+  max_completion_tokens: 20,
+});
+```
+
+#### store :
+
+Store is, When you get any response from model, you will get a response id. If you ask ai same again twice, you will get the different result every times. However using that response id, you will get the exactly same previous answer.
+
+`Note` :  `store` parameter does not support in groq. Its currently working on `openai config` only
+
+```javascript
+// openAi config
+improt OpenAi from "openai";
+
+const client = new OpenAi({ apiKey: Process.env.api_key });
+
+const response = await client.responses.create({
+  input: "Apple color is",
+  model: "gpt-4o-mini",
+  store: true
+});
+
+```
