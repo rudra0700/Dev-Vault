@@ -325,3 +325,166 @@ Disadvantage of event-driven architecture :
 - Highly distributed systems with multiple independent services.
 
 - Applications with high scalability and resilience requirements
+
+### Cloud Native architechture :
+
+Cloud-native architecture refers to a methodology for designing and building software applications specifically for deployment and operation in the cloud computing environment. This approach focuses on maximizing the benefits and capabilities offered by cloud platforms and services.
+
+#### Key characteristics :
+
+- Microservices
+- Containers
+- Continuous Delivery (Agile methodology)
+- Declarative APIs
+- Immutable infrastructure
+- Observability
+
+### Advantage of cloud-native architecture :
+
+- `Scalability` : Applications can be easily scaled up or down based on demand.
+
+- `Agility` : Frequent deployments and updates enable faster innovation.
+
+- `Resilience` : Failure of one service doesn't affect the entire application.
+
+- `Cost-effectiveness` : Pay-as-you-go pricing model of cloud resources can be cost-efficient.
+
+- `Accessibility` : Applications are accessible from anywhere with an internet connection.
+
+#### Disadvantage of cloud-native architechture :
+
+- `Increased complexity` : Managing multiple services and their interactions can be more complex than monolithic architectures.
+
+- `Distributed debugging` : Debugging issues across multiple services can be more difficult.
+
+- `Infrastructure management` : Maintaining and managing cloud infrastructure requires additional expertise.
+
+- `Security considerations` : Securing applications in the cloud requires careful planning and implementation.
+
+#### Suitable For
+
+- Modern applications that require scalability,
+  agility, and resilience.
+
+- Applications with frequent updates and
+  continuous delivery processes.
+
+- Organizations seeking to leverage the benefits
+  of cloud computing platforms.
+
+#### Cloud Native lanscape :
+
+https://landscape.cncf.io
+
+### Serverless architecture :
+
+Serverless architecture is a cloud computing execution model where the cloud provider, not the user, manages the servers that run the user's code. This means
+developers can build and deploy applications without having to worry about setting up, managing, and scaling servers.
+
+#### Key characteristics :
+
+- No server mangagement
+- Pay per use
+- Scalibilty
+- Event driven
+- Microservices
+- Stateless
+
+#### Advantage of Serverless archtecture :
+
+- `Reduced operational overhead` : Developers
+  can focus on writing code without worrying
+  about server management.
+
+- `Improved scalability and agility`: Serverless
+  applications can automatically scale to meet
+  demand.
+
+- `Cost-efficiency` : Users only pay for the
+  resources they use.
+
+- `Faster development and deployment` :
+  Serverless applications can be developed and
+  deployed quickly.
+
+- `Simplified maintenance` : The cloud provider
+  handles server maintenance and patching.
+
+#### Disadvantage of serverless architecture :
+
+- `Vendor lock-in` : Serverless applications are tied
+  to a specific cloud provider's platform.
+
+- `Limited control` : Developers have less control
+  over the underlying infrastructure.
+
+- `Debugging complexity` : Debugging issues in
+  serverless applications can be more difficult.
+
+- `Cold start issues` : Applications may take longer
+  to start when they are invoked infrequently.
+
+#### Suitable For
+
+- Applications with unpredictable or variable
+  workloads.
+- Microservices applications.
+- Event-driven applications.
+- Applications requiring rapid development and
+  deployment
+
+### How to choose Perfect Archtecture?
+
+- There is no definition for perfect architecture
+- Start with minimum effort and budget
+- Although it is difficult however you can reinvent
+  your architecture upon grow
+
+### Easy solution :
+
+`Start with monolithic / modular monolithic architecture`
+
+### What if i want to make a wise decision ? Focus the following fators.
+
+#### Project Requirements
+
+- Complexity
+- Scalability
+- Performance
+- Maintainability
+- Security
+- Change Frequency
+
+#### 2 Team Expertise
+
+- Team Experience
+- Required Skill Set
+
+#### Budget
+
+- Development
+- Deployment
+
+#### Timeline
+
+- Respected Deadline
+
+| Architecture  | Complexity | Scalibility | Performance | Maintainability | Security | Cost     | Development Time |     |
+| :------------ | :--------- | :---------- | :---------- | :-------------- | :------- | :------- | :--------------- | :-- |
+| Monolithic    | Low        | Moderate    | Moderate    | Easy            | Moderate | Low      | Fast             |     |
+| Microservices | High       | High        | High        | Moderate        | High     | Moderate | slow             |     |
+| Event Driven  | Moderate   | High        | High        | Moderate        | High     | Moderate | Moderate         |     |
+| Cloud Native  | Moderate   | High        | High        | Moderate        | High     | Moderate | Moderate         |     |
+| Serverless    | Moderate   | High        | High        | Moderate        | Moderate | Low      | Fast             |     |
+|               |            |             |             |                 |          |          |
+
+### Ultimately, there is no single "perfect" architecture
+
+The best architecture for your project will depend on the specific needs and constraints of your project. Carefully evaluate your requirements and consider the advantages and disadvantages of different architectures before making a decision
+
+### Start Fast with Modular Monolithic
+
+We decided to move forward with the modular monolithic
+architecture to make the development process fast launch the product as early as possible and make our client happy.
+
+                              Thank You!

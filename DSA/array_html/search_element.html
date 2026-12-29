@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Search Element</title>
+    <script>
+      const data = [10, 20, 30, 40, 50, 30];
+
+      function searchElement() {
+        const searchInput = document.getElementById("searchInput").value;
+        for (let i = 0; i < data.length; i++) {
+          if (data[i] === parseInt(searchInput)) {
+            console.log(`Item ${searchInput} is found on position ${i} `);
+            break;
+          }
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <input type="text" id="searchInput" placeholder="Search element" />
+
+    <button onclick="searchElement()">Search Element</button>
+  </body>
+</html>

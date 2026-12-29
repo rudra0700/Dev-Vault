@@ -19,8 +19,7 @@ for (let i = 0; i < data.length; i++) {
 ```javascript
 const data = [2, 3, 4, 5, 76, 8, 6, 3, 54];
 
-console.log(data[3]) // Normal accessing.
-
+console.log(data[3]); // Normal accessing.
 ```
 
 If you want to see the array element accessing through html input value, visit `/DSA/array_html/array_traversing.html`
@@ -139,7 +138,7 @@ console.log(data); // [10, 20, 100, 30, 40, 50]
 
 if you want to see the input value illustration visit `/DSA/array_html/array_element_inserting.html`
 
-### Deleting element from an array 
+### Deleting element from an array
 
 ```javascript
 // Remove element from an array
@@ -151,11 +150,113 @@ for(let i = position; i < data.length - 1; i++){
   data[i] = data[i+1]
 }
 
-data.length = data.length -1 
+data.length = data.length -1
 
-// Explaination : 
+// Explaination :
 
 loop start from position and will continue till less that array length. If loop will continue till end the last value will be undifined because there will be no value at index 6
 ```
 
+javascript `built-in` method to do the same thing :
+
+```javascript
+const data = [10, 20, 30, 40, 50];
+let position = 2;
+data.splice(position, 1);
+```
+
 if you want to see the array element deletion through input value , visit `/DSA/array_html/delete_element.html`
+
+### Searching an element from an array :
+
+There is multiple algorithm for searching an element and `linear search` is one of them. We will apply linear search algorithm here.
+
+```javascript
+const data = [10, 20, 30, 40, 50];
+const item = 30;
+
+for (i = 0; i < data.length; i++) {
+  if (data[i] === item) {
+    console.log(`Item ${item} is found on position ${i} `);
+    break;
+  }
+}
+```
+
+```javascript
+// What if an element duplicate in the array and we have to find both position
+
+const data = [10, 20, 30, 40, 50, 30];
+const item = 30;
+let index = [];
+
+for (i = 0; i < data.length; i++) {
+  if (data[i] === item) {
+    index.push(i);
+  }
+}
+
+console.log(index);
+```
+
+```javascript
+// We can use javascript built-in function to search the position of the element
+
+const data = [10, 20, 30, 40, 50, 30];
+const item = 30;
+
+data.indexOf(item)
+```
+If you want to see the element searching in an array, visit `/DSA/array_html/search_element.html`
+
+
+### Merge two or more array : 
+
+```javascript
+// Merge 3 array with another
+
+let arr1 = [10, 20, 30, 40, 50];
+let arr2 = [60,70, 80, 90, 100];
+let arr3 = [110, 120, 130, 140, 150]
+
+for(let i = 0; i< arr2.length; i++){
+   arr1.push(arr2[i])
+}
+
+for(let i = 0; i < arr3.length; i++){
+  arr1.push(arr3[i])
+}
+
+console.log(arr1)
+```
+
+```javascript
+// Merge 3 array with another using/creating new array
+
+let arr1 = [10, 20, 30, 40, 50];
+let arr2 = [60,70, 80, 90, 100];
+let newArr = []
+
+for(let i = 0; i< arr1.length; i++){
+   newArr[i] = arr1[i]
+}
+
+for(let i = 0; i < arr2.length; i++){
+  newArr[newArr.length + 1] = arr2[i]
+}
+
+console.log(newArr)
+```
+
+```javascript
+// you can also use javascript built-in function to merge the array
+
+let arr1 = [10, 20, 30, 40, 50];
+let arr2 = [60,70, 80, 90, 100];
+
+// Using spread operator
+let newArr = [...arr1, ...arr2];
+
+// Using concat method
+let newArr = arr1.concat(arr2);
+```
