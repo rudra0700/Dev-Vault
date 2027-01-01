@@ -14,6 +14,7 @@ Since your goal is to master system design, I recommend following this sequence:
    - Serverless architecture.
    - Hexagonal architecture.
    - Clean architecture.
+   - Distrubuted system
 3. Core system design components
    - Load balancers.
    - Reverse proxies.

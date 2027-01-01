@@ -524,6 +524,88 @@ For public web applications, placing a backend application server between the cl
 
 `Important` :Two-tier doesn't inherently mean insecure. Security depends on the `deployment environment and controls`. However, direct client-to-database access creates additional security and management `challenges`.
 
+### In two-tier architecture, who writes the business logic?
+
+In a typical three-tier architecture, we write business logic in an application server, usually using a backend language or framework.
+
+But in two-tier architecture, there is no separate application server between the client and database. So, where does the business logic go?
+
+```
+The business logic is generally written in the client application, or in the database itself.
+```
+
+Let's understand both possibilities.
+
+#### Business logic inside the client application :
+
+Imagine you're developing a desktop inventory management application. Its architecture:
+
+Client application (Desktop)
+
+- User interface
+- Business logic
+- Validation
+- Database connection code
+
+```javascript
+async function addProduct(product) {
+  if (product.price <= 0) {
+    throw new Error("Invalid price");
+  }
+
+  await database.query("INSERT INTO products ...");
+}
+```
+
+Here, the developer writes the business logic inside the desktop application. For example:
+
+- Product price must be greater than zero.
+- Product quantity cannot be negative.
+- Product name cannot be empty.
+- Calculate the total price.
+
+The client executes these rules and communicates `directly with the database`. There is no separate application server.
+
+#### Business logic inside the database
+
+There is another possibility. A database can execute logic using:
+
+```
+- Stored procedures.
+- Functions.
+- Triggers.
+- Constraints.
+```
+
+For example, PostgreSQL supports `stored functions and procedures`. Imagine you want to calculate the total price of an order. You could implement this calculation in a database function.
+
+```sql
+CREATE FUNCTION calculate_total(
+    quantity INTEGER,
+    price NUMERIC
+)
+RETURNS NUMERIC
+LANGUAGE SQL
+AS $$
+    SELECT quantity * price;
+$$;
+```
+
+Then the client can call this database function.
+
+```sql
+SELECT calculate_total(5, 100);
+```
+
+```
+Result:
+500
+```
+
+So, in two-tier architecture, business logic can exist in the client, database, or both.
+
+`Important` : A database `constraint or stored procedure` is not a complete replacement for a backend application. Complex workflows, authentication, external API integration, and authorization often become difficult to manage if everything is pushed into the database.
+
 ### N-tier (3) architechure :
 
 N-tier architecture, also known as multi-tie architecture, is a software architecture pattern that
@@ -1119,12 +1201,12 @@ Now you need some kind of remote service. That service might be your own backend
 
 There is another situation worth understanding. Imagine you build a React application and deploy it to a hosting platform. Your architecture might look like this:
 
-### Follow the url to see the browser application server : 
+### Follow the url to see the browser application server :
 
 https://i.ibb.co.com/4ZL06yKs/i-6b34de40a80c8191a5356e1d71c17bb8-attachment-0.jpg
 
-
 The hosting infrastructure serves:
+
 - HTML.
 - CSS.
 - JavaScript.

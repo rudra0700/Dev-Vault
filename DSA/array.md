@@ -205,58 +205,99 @@ console.log(index);
 const data = [10, 20, 30, 40, 50, 30];
 const item = 30;
 
-data.indexOf(item)
+data.indexOf(item);
 ```
+
 If you want to see the element searching in an array, visit `/DSA/array_html/search_element.html`
 
-
-### Merge two or more array : 
+### Merge two or more array :
 
 ```javascript
 // Merge 3 array with another
 
 let arr1 = [10, 20, 30, 40, 50];
-let arr2 = [60,70, 80, 90, 100];
-let arr3 = [110, 120, 130, 140, 150]
+let arr2 = [60, 70, 80, 90, 100];
+let arr3 = [110, 120, 130, 140, 150];
 
-for(let i = 0; i< arr2.length; i++){
-   arr1.push(arr2[i])
+for (let i = 0; i < arr2.length; i++) {
+  arr1.push(arr2[i]);
 }
 
-for(let i = 0; i < arr3.length; i++){
-  arr1.push(arr3[i])
+for (let i = 0; i < arr3.length; i++) {
+  arr1.push(arr3[i]);
 }
 
-console.log(arr1)
+console.log(arr1);
 ```
 
 ```javascript
 // Merge 3 array with another using/creating new array
 
 let arr1 = [10, 20, 30, 40, 50];
-let arr2 = [60,70, 80, 90, 100];
-let newArr = []
+let arr2 = [60, 70, 80, 90, 100];
+let newArr = [];
 
-for(let i = 0; i< arr1.length; i++){
-   newArr[i] = arr1[i]
+for (let i = 0; i < arr1.length; i++) {
+  newArr[i] = arr1[i];
 }
 
-for(let i = 0; i < arr2.length; i++){
-  newArr[newArr.length + 1] = arr2[i]
+for (let i = 0; i < arr2.length; i++) {
+  newArr[newArr.length + 1] = arr2[i];
 }
 
-console.log(newArr)
+console.log(newArr);
 ```
 
 ```javascript
-// you can also use javascript built-in function to merge the array
+// you can also use javascript built-in function to merge the array.
 
 let arr1 = [10, 20, 30, 40, 50];
-let arr2 = [60,70, 80, 90, 100];
+let arr2 = [60, 70, 80, 90, 100];
 
 // Using spread operator
 let newArr = [...arr1, ...arr2];
 
 // Using concat method
 let newArr = arr1.concat(arr2);
+```
+
+### Merge two array using while loop :
+
+```javascript
+// Merge Two array using while loop:
+
+// Array must be sort in this scenario
+
+const data1 = [3, 7, 12, 13, 56, 90];
+const data2 = [4, 9, 25, 45];
+let newArr = [];
+
+let d1 = 0;
+let d2 = 0;
+let d3 = 0;
+
+while (d1 < data1.length && d2 < data2.length) {
+  if (data1[d1] < data2[d2]) {
+    newArr[d3] = data1[d1];
+    d1++;
+  } else {
+    newArr[d3] = data2[d2];
+    d2++;
+  }
+  d3++;
+}
+
+while (d1 < data1.length) {
+  newArr[d3] = data1[d1];
+  d1++;
+  d3++;
+}
+
+while (d2 < data2.length) {
+  newArr[d3] = data2[d2];
+  d2++;
+  d3++;
+}
+
+console.log(newArr);
 ```
